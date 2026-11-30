@@ -4,28 +4,33 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Parts Collection</title>
+  <!-- Bootstrap: https://getbootstrap.com/ -->
+  <link rel="stylesheet" href="/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
   <%- include('../partials/header') %>
+  <main class="container">
   <h1>Parts Collection</h1>
-  <a href="/parts/new">Add Part</a>
+  <a class="btn btn-primary fs-5" href="/parts/new">Add Part</a>
 
   <% if (parts.length === 0) { %>
     <p>No parts have been added yet.</p>
   <% } %>
 
   <% parts.forEach(part => { %>
-    <article>
+    <article class="border rounded p-3">
       <h2><%= part.name %></h2>
       <p><%= part.category %> | <%= part.brand %></p>
       <p>CAD $<%= part.price.toFixed(2) %></p>
       <p><%= part.description %></p>
       <a href="/parts/<%= part._id %>/edit">Edit</a>
       <form action="/parts/<%= part._id %>/delete" method="POST" onsubmit="return confirm('Delete this part?');">
-        <button type="submit">Delete</button>
+        <button class="btn btn-outline-danger" type="submit">Delete</button>
       </form>
     </article>
   <% }); %>
+  </main>
   <%- include('../partials/footer') %>
 </body>
 </html>

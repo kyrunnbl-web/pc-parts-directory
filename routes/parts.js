@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const Part = require('../models/Part');
 
+// Get all parts to show on the page
 router.get('/', async (req, res) => {
   try {
     const parts = await Part.find();
@@ -15,6 +16,7 @@ router.get('/new', (req, res) => {
   res.render('parts/new');
 });
 
+// Save a new part from the form
 router.post('/', async (req, res) => {
   try {
     const { name, category, brand, price, description } = req.body;
@@ -35,6 +37,7 @@ router.get('/:id/edit', async (req, res) => {
   }
 });
 
+// Save changes to the part and check the fields
 router.post('/:id/edit', async (req, res) => {
   try {
     const { name, category, brand, price, description } = req.body;
@@ -47,6 +50,7 @@ router.post('/:id/edit', async (req, res) => {
   }
 });
 
+// Remove the part from the database
 router.post('/:id/delete', async (req, res) => {
   try {
     const part = await Part.findByIdAndDelete(req.params.id);

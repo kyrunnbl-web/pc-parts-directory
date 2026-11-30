@@ -4,21 +4,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Edit PC Part</title>
+  <!-- Bootstrap: https://getbootstrap.com/ -->
+  <link rel="stylesheet" href="/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
   <%- include('../partials/header') %>
+  <main class="container">
   <h1>Edit PC Part</h1>
 
   <form action="/parts/<%= part._id %>/edit" method="POST">
     <p>
       <label>Name:
-        <input type="text" name="name" value="<%= part.name %>" required>
+        <input class="form-control fs-5" type="text" name="name" value="<%= part.name %>" required>
       </label>
     </p>
 
     <p>
       <label>Category:
-        <select name="category" required>
+        <select class="form-select fs-5" name="category" required>
           <option value="">Select a option</option>
           <option <%= part.category === "CPU" ? "selected" : "" %>>CPU</option>
           <option <%= part.category === "GPU" ? "selected" : "" %>>GPU</option>
@@ -33,25 +37,26 @@
 
     <p>
       <label>Brand:
-        <input type="text" name="brand" value="<%= part.brand %>" required>
+        <input class="form-control fs-5" type="text" name="brand" value="<%= part.brand %>" required>
       </label>
     </p>
 
     <p>
       <label>Price:
-        <input type="number" name="price" value="<%= part.price %>" min="0" step="0.01" required>
+        <input class="form-control fs-5" type="number" name="price" value="<%= part.price %>" min="0" step="0.01" required>
       </label>
     </p>
 
     <p>
       <label>Description:
-        <textarea name="description" required><%= part.description %></textarea>
+        <textarea class="form-control fs-5" name="description" required><%= part.description %></textarea>
       </label>
     </p>
 
-    <button type="submit">Save Part</button>
+    <button class="btn btn-primary fs-5" type="submit">Save Part</button>
     <a href="/parts">Cancel</a>
   </form>
+  </main>
   <%- include('../partials/footer') %>
 </body>
 </html>

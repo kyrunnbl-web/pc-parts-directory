@@ -1,5 +1,6 @@
 const mongoose = require('mongoose');
 
+// Set the fields and rules for each part
 const partSchema = new mongoose.Schema({
   name: {
     type: String,

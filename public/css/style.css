@@ -1,0 +1,27 @@
+body {
+  font-family: Arial, sans-serif;
+  font-size: 20px;
+  background: white;
+  color: #222;
+}
+header, footer {
+  background: #edddf2;
+  text-align: center;
+  padding: 24px 16px;
+}
+header a {
+  display: inline-block;
+  margin: 6px 16px;
+  font-size: 22px;
+}
+main {
+  max-width: 900px;
+  padding-top: 32px;
+  padding-bottom: 32px;
+  min-height: 65vh;
+}
+h1 { margin-bottom: 24px; }
+article { margin-top: 28px; }
+label { display: block; }
+input, select, textarea { max-width: 500px; }
+footer a { color: blue; text-decoration: underline; }
