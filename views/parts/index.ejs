@@ -6,7 +6,7 @@
   <title>Parts Directory</title>
 </head>
 <body>
-  <a href="/">Home</a>
+  <%- include('../partials/header') %>
   <h1>Parts Directory</h1>
 
   <% if (parts.length === 0) { %>
@@ -23,3 +23,4 @@
   <% }); %>
 </body>
 </html>
+
