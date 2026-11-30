@@ -18,3 +18,6 @@ This website is a simple pc part tracker website. You can add, edit, delete, and
 - GitHub: https://github.com/kyrunnbl-web/pc-parts-directory
 - Live website: https://pc-parts-directory.onrender.com
 - Word project plan: added
+
+bootstrap: public/css/bootstrap.min.css. getbootstrap.com
+custom css in public/css/style.css.
