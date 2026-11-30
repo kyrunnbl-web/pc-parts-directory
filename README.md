@@ -21,5 +21,3 @@ This website is a simple pc part tracker website. You can add, edit, delete, and
 
 bootstrap: public/css/bootstrap.min.css. getbootstrap.com
 custom css in public/css/style.css.
-
-render link: https://pc-parts-directory.onrender.com
