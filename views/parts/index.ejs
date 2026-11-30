@@ -8,6 +8,7 @@
 <body>
   <%- include('../partials/header') %>
   <h1>Parts Directory</h1>
+  <a href="/parts/new">Add Part</a>
 
   <% if (parts.length === 0) { %>
     <p>No parts have been added yet.</p>
@@ -19,8 +20,13 @@
       <p><%= part.category %> | <%= part.brand %></p>
       <p>CAD $<%= part.price.toFixed(2) %></p>
       <p><%= part.description %></p>
+      <a href="/parts/<%= part._id %>/edit">Edit</a>
+      <form action="/parts/<%= part._id %>/delete" method="POST" onsubmit="return confirm('Delete this part?');">
+        <button type="submit">Delete</button>
+      </form>
     </article>
   <% }); %>
 </body>
 </html>
+
 

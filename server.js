@@ -5,6 +5,7 @@ const app = express();
 const mongoose = require('mongoose');
 const PORT = process.env.PORT || 3000;
 app.set('view engine', 'ejs');
+app.use(express.urlencoded({ extended: false }));
 app.use('/parts', require('./routes/parts'));
 app.get('/', (req, res) => {
   res.render('index');
@@ -22,3 +23,4 @@ mongoose.connect(process.env.MONGODB_URI)
     console.error('Database connection failed. Check your Atlas settings.');
     process.exit(1);
   });
+

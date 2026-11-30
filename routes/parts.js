@@ -11,4 +11,50 @@ router.get('/', async (req, res) => {
   }
 });
 
+router.get('/new', (req, res) => {
+  res.render('parts/new');
+});
+
+router.post('/', async (req, res) => {
+  try {
+    const { name, category, brand, price, description } = req.body;
+    await Part.create({ name, category, brand, price, description });
+    res.redirect('/parts');
+  } catch (error) {
+    res.status(400).send('Could not save part. Check all fields and try again.');
+  }
+});
+
+router.get('/:id/edit', async (req, res) => {
+  try {
+    const part = await Part.findById(req.params.id);
+    if (!part) return res.status(404).send('Part not found.');
+    res.render('parts/edit', { part });
+  } catch (error) {
+    res.status(400).send('Unable to load this part.');
+  }
+});
+
+router.post('/:id/edit', async (req, res) => {
+  try {
+    const { name, category, brand, price, description } = req.body;
+    const part = await Part.findByIdAndUpdate(req.params.id,
+      { name, category, brand, price, description }, { runValidators: true });
+    if (!part) return res.status(404).send('Part not found.');
+    res.redirect('/parts');
+  } catch (error) {
+    res.status(400).send('Could not update part. Check all fields and try again.');
+  }
+});
+
+router.post('/:id/delete', async (req, res) => {
+  try {
+    const part = await Part.findByIdAndDelete(req.params.id);
+    if (!part) return res.status(404).send('Part not found.');
+    res.redirect('/parts');
+  } catch (error) {
+    res.status(400).send('Could not delete this part.');
+  }
+});
+
 module.exports = router;

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edit PC Part</title>
+</head>
+<body>
+  <%- include('../partials/header') %>
+  <h1>Edit PC Part</h1>
+
+  <form action="/parts/<%= part._id %>/edit" method="POST">
+    <p>
+      <label>Name:
+        <input type="text" name="name" value="<%= part.name %>" required>
+      </label>
+    </p>
+
+    <p>
+      <label>Category:
+        <select name="category" required>
+          <option value="">Select a option</option>
+          <option <%= part.category === "CPU" ? "selected" : "" %>>CPU</option>
+          <option <%= part.category === "GPU" ? "selected" : "" %>>GPU</option>
+          <option <%= part.category === "Motherboard" ? "selected" : "" %>>Motherboard</option>
+          <option <%= part.category === "RAM" ? "selected" : "" %>>RAM</option>
+          <option <%= part.category === "Storage" ? "selected" : "" %>>Storage</option>
+          <option <%= part.category === "Power Supply" ? "selected" : "" %>>Power Supply</option>
+          <option <%= part.category === "Case" ? "selected" : "" %>>Case</option>
+        </select>
+      </label>
+    </p>
+
+    <p>
+      <label>Brand:
+        <input type="text" name="brand" value="<%= part.brand %>" required>
+      </label>
+    </p>
+
+    <p>
+      <label>Price:
+        <input type="number" name="price" value="<%= part.price %>" min="0" step="0.01" required>
+      </label>
+    </p>
+
+    <p>
+      <label>Description:
+        <textarea name="description" required><%= part.description %></textarea>
+      </label>
+    </p>
+
+    <button type="submit">Save Part</button>
+    <a href="/parts">Cancel</a>
+  </form>
+</body>
+</html>
