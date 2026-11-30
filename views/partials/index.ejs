@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parts Directory</title>
+</head>
+<body>
+  <a href="/">Home</a>
+  <h1>Parts Directory</h1>
+
+  <% if (parts.length === 0) { %>
+    <p>No parts have been added yet.</p>
+  <% } %>
+
+  <% parts.forEach(part => { %>
+    <article>
+      <h2><%= part.name %></h2>
+      <p><%= part.category %> | <%= part.brand %></p>
+      <p>CAD $<%= part.price.toFixed(2) %></p>
+      <p><%= part.description %></p>
+    </article>
+  <% }); %>
+</body>
+</html>
